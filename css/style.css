@@ -1,0 +1,1501 @@
+/**
+ * ============================================================
+ * FILE: css/style.css
+ * iOS-inspired Design System untuk CHELENZ
+ * ============================================================
+ */
+
+/* ============================================================
+   CSS VARIABLES - iOS Color Palette
+   ============================================================ */
+:root {
+    /* Primary Colors - iOS Blue */
+    --primary: #007AFF;
+    --primary-dark: #0056B3;
+    --primary-light: #4DA3FF;
+
+    /* System Colors */
+    --success: #34C759;
+    --warning: #FF9500;
+    --danger: #FF3B30;
+    --info: #5AC8FA;
+
+    /* Purple Gradient (for rewards/coins) */
+    --purple-start: #667EEA;
+    --purple-end: #764BA2;
+
+    /* Background Colors */
+    --bg-primary: #F2F2F7;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F8F8FA;
+    --bg-dark: #1C1C1E;
+    --bg-card: rgba(255, 255, 255, 0.72);
+    --bg-card-dark: rgba(44, 44, 46, 0.72);
+
+    /* Text Colors */
+    --text-primary: #1C1C1E;
+    --text-secondary: #3C3C43;
+    --text-tertiary: #8E8E93;
+    --text-inverse: #FFFFFF;
+
+    /* Shadows - iOS Style */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+    --shadow-glow: 0 0 20px rgba(102, 126, 234, 0.3);
+
+    /* Border Radius - iOS */
+    --radius-xs: 8px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --radius-lg: 18px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+    --space-3xl: 32px;
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms ease;
+}
+
+/* ============================================================
+   RESET & BASE STYLES
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(180deg, var(--bg-primary) 0%, #E8E8ED 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   NAVBAR - iOS Style
+   ============================================================ */
+.navbar-chelenz {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 14px 20px;
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.navbar-chelenz .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary) !important;
+    text-decoration: none;
+}
+
+.navbar-chelenz .navbar-brand i {
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.5rem;
+}
+
+.navbar-chelenz .navbar-brand span {
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-switcher {
+    display: flex;
+    gap: 4px;
+    background: white;
+    padding: 4px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.lang-btn {
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+}
+
+.lang-btn.active {
+    background: linear-gradient(135deg, #667EEA, #764BA2);
+    color: white;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.lang-btn:not(.active):hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667EEA;
+}
+
+.wallet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-family: 'SF Mono', 'Menlo', monospace;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.wallet-badge i {
+    color: #667EEA;
+}
+
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: white;
+    border: none;
+    border-radius: 12px;
+    color: #667EEA;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: #F8F8FA;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 768px) {
+    .navbar-chelenz {
+        padding: 12px 16px;
+    }
+
+    .navbar-inner {
+        flex-wrap: nowrap;
+    }
+
+    .navbar-brand span {
+        display: none;
+    }
+
+    .language-switcher {
+        transform: scale(0.9);
+    }
+
+    .wallet-badge {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+
+    .logout-btn {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* ============================================================
+   MAIN CONTAINER
+   ============================================================ */
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+@media (max-width: 992px) {
+    .main-container {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        padding: 12px;
+    }
+}
+
+/* ============================================================
+   CARDS - iOS Glassmorphism Style
+   ============================================================ */
+.card-ios {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: var(--transition-base);
+}
+
+.card-ios:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.card-ios-header {
+    background: rgba(255, 255, 255, 0.4);
+    padding: var(--space-lg);
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-ios-body {
+    padding: var(--space-lg);
+}
+
+.card-ios-footer {
+    background: rgba(248, 248, 250, 0.5);
+    padding: var(--space-md) var(--space-lg);
+    border-top: 0.5px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   BUTTONS - iOS Style with Gradients
+   ============================================================ */
+.btn-ios {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-ios:active {
+    transform: scale(0.97);
+}
+
+.btn-ios-primary {
+    background: linear-gradient(135deg, #667EEA, #764BA2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-ios-primary:hover {
+    background: linear-gradient(135deg, #764BA2, #667EEA);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-ios-success {
+    background: linear-gradient(135deg, #34C759, #00C853);
+    color: white;
+    box-shadow: 0 4px 15px rgba(52, 199, 89, 0.4);
+}
+
+.btn-ios-success:hover {
+    background: linear-gradient(135deg, #00C853, #34C759);
+    box-shadow: 0 6px 20px rgba(52, 199, 89, 0.5);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-ios-danger {
+    background: linear-gradient(135deg, #FF5252, #FF1744);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+}
+
+.btn-ios-danger:hover {
+    background: linear-gradient(135deg, #FF1744, #FF5252);
+    box-shadow: 0 6px 20px rgba(255, 82, 82, 0.5);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-ios-warning {
+    background: linear-gradient(135deg, #FF9500, #FFCC00);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 149, 0, 0.4);
+}
+
+.btn-ios-warning:hover {
+    background: linear-gradient(135deg, #FFCC00, #FF9500);
+    box-shadow: 0 6px 20px rgba(255, 149, 0, 0.5);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-ios-secondary {
+    background: white;
+    color: #667EEA;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-ios-secondary:hover {
+    background: #F8F8FA;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    color: #667EEA;
+}
+
+.btn-ios-outline {
+    background: transparent;
+    border: 2px solid #667EEA;
+    color: #667EEA;
+}
+
+.btn-ios-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-ios-sm {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+    border-radius: var(--radius-xs);
+}
+
+.btn-ios-lg {
+    padding: var(--space-lg) var(--space-2xl);
+    font-size: var(--font-size-lg);
+    border-radius: var(--radius-md);
+}
+
+.btn-ios-block {
+    width: 100%;
+}
+
+/* ============================================================
+   STATS CARDS
+   ============================================================ */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 0.5px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    height: 100%;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.stat-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.5rem;
+}
+
+.stat-card-icon.primary { background: linear-gradient(135deg, #667EEA, #764BA2); color: white; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+.stat-card-icon.success { background: linear-gradient(135deg, #34C759, #00C853); color: white; box-shadow: 0 4px 12px rgba(52, 199, 89, 0.4); }
+.stat-card-icon.warning { background: linear-gradient(135deg, #FF9500, #FFCC00); color: white; box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4); }
+.stat-card-icon.info { background: linear-gradient(135deg, #FF5252, #FF1744); color: white; box-shadow: 0 4px 12px rgba(255, 82, 82, 0.4); }
+.stat-card-icon.purple { background: linear-gradient(135deg, #E040FB, #AA00FF); color: white; box-shadow: 0 4px 12px rgba(224, 64, 251, 0.4); }
+
+.stat-card-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.stat-card-label {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+}
+
+/* Remove Bootstrap grid from stat-row */
+.stat-row .col-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 992px) {
+    .stat-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 20px 16px;
+        min-height: 140px;
+        border-radius: 16px;
+    }
+
+    .stat-card-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    .stat-card-value {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .stat-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px 12px;
+        min-height: 130px;
+        border-radius: 14px;
+    }
+
+    .stat-card-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .stat-card-value {
+        font-size: 1.6rem;
+    }
+
+    .stat-card-label {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stat-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px 14px;
+        min-height: 120px;
+        border-radius: 14px;
+    }
+
+    .stat-card-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .stat-card-value {
+        font-size: 1.5rem;
+    }
+
+    .stat-card-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================================
+   VIDEO CARDS
+   ============================================================ */
+.video-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    transition: var(--transition-base);
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+}
+
+.video-thumbnail {
+    position: relative;
+    padding-top: 56.25%; /* 16:9 aspect ratio */
+    background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+    overflow: hidden;
+}
+
+.video-thumbnail img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-thumbnail-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 3rem;
+}
+
+.video-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-lg);
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.video-body {
+    padding: var(--space-lg);
+}
+
+.video-title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-meta {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.video-footer {
+    padding: var(--space-md) var(--space-lg);
+    border-top: 0.5px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   CHALLENGE CARDS
+   ============================================================ */
+.challenge-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-xl);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    transition: var(--transition-base);
+    border-left: 4px solid var(--primary);
+}
+
+.challenge-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.challenge-header {
+    padding: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reward-badge {
+    background: linear-gradient(135deg, var(--purple-start) 0%, var(--purple-end) 100%);
+    color: white;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    box-shadow: var(--shadow-glow);
+}
+
+.challenge-body {
+    padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.challenge-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.challenge-description {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-md);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.criteria-box {
+    background: rgba(0, 122, 255, 0.06);
+    border: 0.5px solid rgba(0, 122, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    font-size: var(--font-size-sm);
+    white-space: pre-line;
+    color: var(--text-secondary);
+}
+
+.challenge-footer {
+    padding: var(--space-md) var(--space-lg);
+    border-top: 0.5px solid rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================
+   FORMS - iOS Style
+   ============================================================ */
+.form-group-ios {
+    margin-bottom: var(--space-lg);
+}
+
+.form-label-ios {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.form-input-ios {
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    background: var(--bg-secondary);
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+    color: var(--text-primary);
+}
+
+.form-input-ios:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+}
+
+.form-input-ios::placeholder {
+    color: var(--text-tertiary);
+}
+
+.form-textarea-ios {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-hint {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--space-xs);
+}
+
+/* ============================================================
+   VIDEO PREVIEW
+   ============================================================ */
+.video-preview-container {
+    background: #000;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    padding-top: 56.25%;
+    box-shadow: var(--shadow-lg);
+}
+
+.video-preview-container iframe,
+.video-preview-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.video-preview-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+}
+
+/* ============================================================
+   BADGES & TAGS
+   ============================================================ */
+.badge-ios {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+}
+
+.badge-ios-primary { background: rgba(0, 122, 255, 0.15); color: var(--primary); }
+.badge-ios-success { background: rgba(52, 199, 89, 0.15); color: var(--success); }
+.badge-ios-warning { background: rgba(255, 149, 0, 0.15); color: var(--warning); }
+.badge-ios-danger { background: rgba(255, 59, 48, 0.15); color: var(--danger); }
+.badge-ios-secondary { background: var(--bg-tertiary); color: var(--text-tertiary); }
+
+/* ============================================================
+   WALLET BOX
+   ============================================================ */
+.wallet-box-ios {
+    background: var(--bg-secondary);
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    font-family: 'SF Mono', 'Menlo', monospace;
+}
+
+.wallet-box-ios .wallet-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.wallet-box-ios .wallet-address {
+    font-size: var(--font-size-sm);
+    color: var(--primary);
+    word-break: break-all;
+}
+
+/* ============================================================
+   QUICK ACTIONS
+   ============================================================ */
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.quick-action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    gap: 12px;
+    min-height: 120px;
+}
+
+.quick-action-item:hover {
+    transform: translateY(-4px);
+}
+
+.quick-action-item i {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.quick-action-item span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .quick-action-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    .quick-action-item {
+        padding: 20px 12px;
+        min-height: 100px;
+    }
+
+    .quick-action-item i {
+        font-size: 1.75rem;
+    }
+
+    .quick-action-item span {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .quick-action-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .quick-action-item {
+        padding: 16px 10px;
+        min-height: 90px;
+    }
+
+    .quick-action-item i {
+        font-size: 1.5rem;
+    }
+
+    .quick-action-item span {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .quick-action-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .quick-action-item {
+        padding: 16px 12px;
+        min-height: 100px;
+    }
+
+    .quick-action-item i {
+        font-size: 1.6rem;
+    }
+
+    .quick-action-item span {
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================================
+   ALERTS - iOS Style
+   ============================================================ */
+.alert-ios {
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    border: none;
+}
+
+.alert-ios-info {
+    background: rgba(90, 200, 250, 0.15);
+    color: #0077B6;
+}
+
+.alert-ios-success {
+    background: rgba(52, 199, 89, 0.15);
+    color: #248A3D;
+}
+
+.alert-ios-warning {
+    background: rgba(255, 149, 0, 0.15);
+    color: #C73400;
+}
+
+.alert-ios-danger {
+    background: rgba(255, 59, 48, 0.15);
+    color: #D62828;
+}
+
+/* ============================================================
+   FILTER TABS - iOS Segmented Control
+   ============================================================ */
+.filter-tabs {
+    display: flex;
+    background: var(--bg-tertiary);
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    gap: 3px;
+}
+
+.filter-tab {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    text-align: center;
+    border-radius: calc(var(--radius-sm) - 2px);
+    transition: var(--transition-fast);
+}
+
+.filter-tab:hover {
+    color: var(--text-primary);
+}
+
+.filter-tab.active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================================
+   SUBMISSION CARDS
+   ============================================================ */
+.submission-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-xl);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    border-left: 4px solid var(--primary);
+    transition: var(--transition-base);
+}
+
+.submission-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.submission-video-container {
+    position: relative;
+    padding-top: 56.25%;
+    background: #000;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    overflow: hidden;
+}
+
+.submission-video-container iframe,
+.submission-video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================================
+   REWARD PREVIEW - Gradient Card
+   ============================================================ */
+.reward-preview-card {
+    background: linear-gradient(135deg, var(--purple-start) 0%, var(--purple-end) 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.reward-preview-card .reward-value {
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+}
+
+.reward-preview-card .reward-label {
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+}
+
+.reward-breakdown {
+    display: flex;
+    justify-content: space-around;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.reward-breakdown-item small {
+    opacity: 0.7;
+    font-size: var(--font-size-xs);
+}
+
+.reward-breakdown-item .value {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+/* ============================================================
+   BUTTON GROUP
+   ============================================================ */
+.btn-group-ios {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.btn-group-ios .btn-ios {
+    flex: 1;
+}
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.empty-state {
+    text-align: center;
+    padding: var(--space-3xl);
+    color: var(--text-tertiary);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    opacity: 0.3;
+    margin-bottom: var(--space-lg);
+}
+
+.empty-state p {
+    margin-bottom: var(--space-lg);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 1200px) {
+    .main-container {
+        padding: var(--space-md);
+    }
+}
+
+@media (max-width: 992px) {
+    .quick-action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stat-card {
+        padding: var(--space-lg);
+    }
+
+    .stat-card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .stat-card-value {
+        font-size: var(--font-size-xl);
+    }
+
+    .card-ios-header,
+    .card-ios-body,
+    .card-ios-footer {
+        padding: var(--space-md);
+    }
+
+    .challenge-header {
+        flex-direction: column;
+        gap: var(--space-sm);
+        align-items: flex-start;
+    }
+
+    .btn-group-ios {
+        flex-direction: column;
+    }
+
+    .btn-group-ios .btn-ios {
+        width: 100%;
+    }
+
+    .reward-preview-card {
+        padding: var(--space-lg);
+    }
+
+    .reward-breakdown {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    :root {
+        --space-lg: 12px;
+        --space-xl: 16px;
+    }
+
+    .quick-action-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-sm);
+    }
+
+    .quick-action-item {
+        padding: var(--space-md);
+    }
+
+    .quick-action-item i {
+        font-size: 1.5rem;
+    }
+
+    .filter-tabs {
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        flex: none;
+        width: calc(50% - 3px);
+    }
+
+    .navbar-chelenz .nav-link span {
+        display: none;
+    }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.text-gradient {
+    background: linear-gradient(135deg, var(--purple-start) 0%, var(--purple-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.shadow-glow-purple {
+    box-shadow: var(--shadow-glow);
+}
+
+.rounded-xl {
+    border-radius: var(--radius-xl);
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.aspect-video {
+    aspect-ratio: 16 / 9;
+}
+
+/* ============================================================
+   LANGUAGE SWITCHER
+   ============================================================ */
+.language-switcher {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 4px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 0.5px solid rgba(0, 0, 0, 0.05);
+}
+
+.lang-btn {
+    padding: 6px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.lang-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.lang-btn:hover:not(.active) {
+    background: rgba(0, 122, 255, 0.1);
+    color: var(--primary);
+}
+
+/* ============================================================
+   LOGO ANIMATION
+   ============================================================ */
+.logo-container {
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(135deg, var(--purple-start) 0%, var(--purple-end) 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+}
+
+.logo-container i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.brand-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+/* ============================================================
+   DIALOG STYLES
+   ============================================================ */
+.dialog-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--primary) 0%, #0056D2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.dialog-icon i {
+    font-size: 1.75rem;
+    color: white;
+}
+
+.message-box {
+    background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.message-box pre {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.72rem;
+    font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.6;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.divider span {
+    padding: 0 16px;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+}
+
+/* Scrollbar for message box */
+.message-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.message-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+/* ============================================================
+   RESPONSIVE - Language & Dialog
+   ============================================================ */
+@media (max-width: 576px) {
+    .brand-title {
+        font-size: 2rem;
+    }
+
+    .logo-container {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+    }
+
+    .logo-container i {
+        font-size: 2rem;
+    }
+
+    .message-box {
+        max-height: 150px;
+    }
+
+    .message-box pre {
+        font-size: 0.65rem;
+    }
+
+    .dialog-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .dialog-icon i {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================
+   SWEETALERT2 CUSTOMIZATION
+   ============================================================ */
+.swal2-popup.swal2-modal {
+    border-radius: 18px !important;
+    padding: 24px !important;
+}
+
+.swal2-popup.swal2-modal .swal2-title {
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+.swal2-popup.swal2-modal .swal2-html-container {
+    font-size: 0.95rem !important;
+    color: var(--text-secondary) !important;
+}
+
+.swal2-popup.swal2-modal .swal2-confirm {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.swal2-popup.swal2-modal .swal2-cancel {
+    border-radius: 10px !important;
+}
